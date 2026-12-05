@@ -3,10 +3,9 @@ import { products } from "@/data/products";
 import { fetchDummyFashionProduct, fetchFashionProducts } from "@/data/dummyFashion";
 import ProductDetailClient from "@/components/ProductDetailClient";
 
-export const dynamicParams = process.env.GITHUB_PAGES !== "true";
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  if (process.env.GITHUB_PAGES !== "true") return [];
   const remoteProducts = await fetchFashionProducts();
   return [...products, ...remoteProducts].map(({ id }) => ({ slug: id }));
 }
