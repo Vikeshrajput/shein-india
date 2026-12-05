@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
 const nextConfig: NextConfig = {
-  basePath: process.env.GITHUB_PAGES === "true" ? "/shein-india" : "",
+  ...(isGitHubPages ? { output: "export", trailingSlash: true } : {}),
+  basePath: isGitHubPages ? "/shein-india" : "",
   images: {
     unoptimized: true,
   },
