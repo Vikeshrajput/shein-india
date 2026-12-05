@@ -10,6 +10,8 @@ npm run dev:api
 
 In a second terminal, run `npm run dev` and open `http://localhost:3000`.
 
+Open `http://localhost:3000/dashboard` for the operations dashboard. Enter the value configured as `ADMIN_KEY` in `.env`. The dashboard includes revenue and order metrics, catalog health, customer search, order visibility, and role management for customer, support, editor, and admin access.
+
 The Express API listens on `http://localhost:4000` and creates `data/shein.db` automatically. Available resources include products, categories, authentication, cart, wishlist, orders, and health checks. Admin catalog and order-management routes use the `x-admin-key` header and are protected by `ADMIN_KEY`. See `server/index.ts` for the route contract.
 
 ## Deployment

@@ -1,15 +1,22 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import ShopPageClient from "@/components/ShopPageClient";
 
-export default function ShopPage() {
-  const [category, setCategory] = useState("a-line-dresses");
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    category?: string | string[];
+    search?: string | string[];
+  }>;
+}) {
+  const { category, search } = await searchParams;
+  const selectedCategory = Array.isArray(category) ? category[0] : category;
+  const initialSearch = Array.isArray(search) ? search[0] : search;
 
-  useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("category");
-    if (value) setCategory(value);
-  }, []);
-
-  return <ShopPageClient slug={category} />;
+  return (
+    <ShopPageClient
+      key={`${selectedCategory ?? ""}:${initialSearch ?? ""}`}
+      category={selectedCategory}
+      initialSearch={initialSearch}
+    />
+  );
 }

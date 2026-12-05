@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronUp, ChevronDown, Plus, Minus } from 'lucide-react';
+import { ChevronUp, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
 interface FilterSidebarProps {

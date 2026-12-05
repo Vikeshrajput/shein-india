@@ -1,10 +1,11 @@
 'use client';
 
 import { Product } from '@/data/products';
-import { Heart, Eye } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import Image from 'next/image';
+import { useWishlist } from '@/components/WishlistContext';
 
 interface ProductCardProps {
   product: Product;
@@ -12,12 +13,11 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const [showQuickView, setShowQuickView] = useState(false);
-  const [isWishlisted, setIsWishlisted] = useState(false);
-
-  const productSlug = `${product.name.toLowerCase().replace(/\s+/g, '-')}/p/${product.id}`;
+  const { productIds, toggleProduct } = useWishlist();
+  const isWishlisted = productIds.includes(product.id);
 
   return (
-    <Link href={`/product/${productSlug}`}>
+    <Link href={`/product/${product.id}`}>
       <div className="group cursor-pointer">
         {/* Product Image */}
         <div
@@ -26,10 +26,12 @@ export default function ProductCard({ product }: ProductCardProps) {
           onMouseEnter={() => setShowQuickView(true)}
           onMouseLeave={() => setShowQuickView(false)}
         >
-          <img
+          <Image
             src={product.images[0]}
             alt={product.name}
-            className="w-full h-full object-cover"
+            fill
+            sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw"
+            className="object-cover"
           />
 
           {/* Quick View Overlay */}
@@ -52,8 +54,9 @@ export default function ProductCard({ product }: ProductCardProps) {
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              setIsWishlisted(!isWishlisted);
+              toggleProduct(product);
             }}
+            aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             className="absolute top-2 right-2 bg-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
           >
             <Heart
