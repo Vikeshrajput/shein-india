@@ -6,7 +6,7 @@ import LoginForm from "@/components/LoginForm";
 
 function LoginPageContent() {
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect");
+  const redirect = searchParams?.get("redirect") ?? null;
   const returnTo =
     redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/";
 
