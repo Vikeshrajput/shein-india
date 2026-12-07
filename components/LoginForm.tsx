@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth, type AuthUser } from "@/components/AuthContext";
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { apiBaseUrl } from "@/lib/api";
 
 type AuthResponse = {
   token?: string;
@@ -154,7 +153,7 @@ export default function LoginForm({
 
   return (
     <main className="flex min-h-[calc(100vh-86px)] items-center justify-center bg-[#f7f7f7] px-5 py-12">
-      <section className="w-full max-w-[440px] border border-[#e5e5e5] bg-white px-7 py-9 sm:px-10">
+      <section className="w-full max-w-110 border border-[#e5e5e5] bg-white px-7 py-9 sm:px-10">
         <div className="mb-8 text-center">
           <Link href="/" className="text-[25px] font-black tracking-[0.16em] text-black">
             SHEIN

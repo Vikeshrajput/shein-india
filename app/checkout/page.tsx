@@ -7,8 +7,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, CheckCircle2, LockKeyhole, ShieldCheck } from "lucide-react";
 import { useCart } from "@/components/CartContext";
 import { useAuth } from "@/components/AuthContext";
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { apiBaseUrl } from "@/lib/api";
 
 function CheckoutSteps() {
   return (
@@ -144,7 +143,7 @@ export default function CheckoutPage() {
   if (orderId) {
     return (
       <main className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-white px-5 py-12">
-        <section className="w-full max-w-[520px] border border-[#e5e5e5] bg-white p-8 text-center sm:p-12">
+        <section className="w-full max-w-130 border border-[#e5e5e5] bg-white p-8 text-center sm:p-12">
           <CheckCircle2 className="mx-auto h-14 w-14 text-[#168758]" />
           <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#777]">
             Payment confirmed
@@ -182,7 +181,7 @@ export default function CheckoutPage() {
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-white px-4 py-8 sm:px-7 sm:py-10">
-      <div className="mx-auto max-w-[1120px]">
+      <div className="mx-auto max-w-280">
         <div className="flex flex-col gap-6 border-b border-[#e5e5e5] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/cart" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide">
             <ArrowLeft className="h-4 w-4" />

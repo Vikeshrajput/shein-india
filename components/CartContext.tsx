@@ -14,8 +14,7 @@ import {
 import { products as catalogProducts, type Product } from "@/data/products";
 import { useAuth } from "@/components/AuthContext";
 import { readStorageSnapshot, subscribeToStorage, writeStorageSnapshot } from "@/components/localStorageStore";
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { apiBaseUrl } from "@/lib/api";
 
 export interface CartItem {
   product: Product;

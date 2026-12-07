@@ -53,7 +53,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
   return (
     <main className="min-h-screen bg-white text-[#222]">
-      <div className="mx-auto max-w-[1440px] px-4 pb-14 pt-5 sm:px-7 lg:px-10">
+      <div className="mx-auto max-w-360 px-4 pb-14 pt-5 sm:px-7 lg:px-10">
         <nav aria-label="Breadcrumb" className="mb-5 text-xs text-[#777]">
           <Link href="/" className="hover:underline">Home</Link>
           <span className="mx-2">/</span>

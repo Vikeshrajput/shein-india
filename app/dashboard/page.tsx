@@ -19,8 +19,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api';
+import { apiBaseUrl } from '@/lib/api';
 
 type Summary = {
   revenue: number;

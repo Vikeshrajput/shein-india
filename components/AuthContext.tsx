@@ -10,8 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { readStorageSnapshot, subscribeToStorage, writeStorageSnapshot } from "@/components/localStorageStore";
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { apiBaseUrl } from "@/lib/api";
 
 export interface AuthUser {
   id: number;
