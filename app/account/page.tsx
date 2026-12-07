@@ -7,8 +7,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Heart, LogOut, Package, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/components/AuthContext";
 import { useWishlist } from "@/components/WishlistContext";
-
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+import { apiBaseUrl } from "@/lib/api";
 
 type OrderItem = {
   name: string;
@@ -119,7 +118,7 @@ export default function AccountPage() {
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-[#f7f7f7] px-4 py-9 sm:px-7 lg:px-10">
-      <div className="mx-auto max-w-[1120px]">
+      <div className="mx-auto max-w-280">
         <div className="flex flex-col justify-between gap-5 border-b border-[#e1e1e1] pb-7 sm:flex-row sm:items-end">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#777]">My SHEIN</p>

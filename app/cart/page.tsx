@@ -37,7 +37,7 @@ export default function CartPage() {
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-white px-4 py-8 sm:px-7 lg:px-10">
-      <div className="mx-auto max-w-[1240px]">
+      <div className="mx-auto max-w-310">
         <div className="flex flex-col gap-5 border-b border-[#e5e5e5] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#777]">

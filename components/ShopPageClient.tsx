@@ -196,7 +196,7 @@ export default function ShopPageClient({
 
   return (
     <main className="min-h-screen bg-white text-[#222]">
-      <div className="mx-auto max-w-[1510px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-377.5 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <p className="text-xs text-[#547184]">
           <Link href="/" className="hover:underline">Home</Link>
           <span className="mx-2">/</span>

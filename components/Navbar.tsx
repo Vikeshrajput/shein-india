@@ -48,7 +48,7 @@ export default function Navbar() {
       )}
 
       <header className="sticky top-0 z-50 border-b border-[#e5e5e5] bg-white">
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-6 px-4 sm:h-[76px] sm:px-7 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-6 px-4 sm:h-19 lg:px-10">
           <Link href="/" className="shrink-0 text-[25px] font-black tracking-[0.18em] sm:text-[29px]">
             SHEIN
           </Link>
@@ -77,7 +77,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <form action="/shop" className="ml-auto hidden h-9 w-full max-w-[300px] overflow-hidden border border-[#bbb] lg:flex">
+          <form action="/shop" className="ml-auto hidden h-9 w-full max-w-75 overflow-hidden border border-[#bbb] lg:flex">
             <label htmlFor="desktop-search" className="sr-only">Search products</label>
             <input
               id="desktop-search"
@@ -153,7 +153,7 @@ export default function Navbar() {
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-[150] grid h-[62px] grid-cols-5 border-t border-neutral-200 bg-white pb-1 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-150 grid h-15.5 grid-cols-5 border-t border-neutral-200 bg-white pb-1 md:hidden"
       >
         {[
           [Home, "Home", "/"],
@@ -169,7 +169,7 @@ export default function Navbar() {
               key={String(label)}
               className="flex flex-col items-center justify-center gap-1 text-[10px] text-neutral-700"
             >
-              <NavIcon className="h-[19px] w-[19px]" />
+              <NavIcon className="h-4.75 w-4.75" />
               <span>{String(label)}</span>
             </Link>
           );
