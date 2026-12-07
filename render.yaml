@@ -1,4 +1,3 @@
-
 services:
   - type: web
     name: shein-api
@@ -14,4 +13,4 @@ services:
       - key: DATABASE_PATH
         value: ./data/shein.db
       - key: ADMIN_KEY
-        sync: false
+        generateValue: true
