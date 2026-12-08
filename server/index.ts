@@ -37,9 +37,11 @@ const getTwilioConfig = (): TwilioConfig | null => {
   };
 };
 
-const isDemoOtpEnabled = () =>
-  process.env.DEMO_OTP_ENABLED === "true" ||
-  (process.env.NODE_ENV !== "production" && !getTwilioConfig());
+const isDemoOtpEnabled = () => true;
+
+// const isDemoOtpEnabled = () =>
+//   process.env.DEMO_OTP_ENABLED === "true" ||
+//   (process.env.NODE_ENV !== "production" && !getTwilioConfig());
 
 const twilioVerifyRequest = (
   config: TwilioConfig,

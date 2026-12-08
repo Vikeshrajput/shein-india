@@ -189,11 +189,11 @@ export default function LoginForm({
                 />
               </span>
             </label>
-            {process.env.NODE_ENV === "development" && (
+            {/* {process.env.NODE_ENV === "development" && ( */}
               <p className="text-center text-xs text-neutral-600" role="note">
                 Demo OTP: <strong className="font-semibold text-black">123456</strong>
               </p>
-            )}
+            {/* )} */}
             {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
             <button
               type="submit"
@@ -203,9 +203,10 @@ export default function LoginForm({
               {isLoading ? "Requesting code..." : "Continue"}
             </button>
             <p className="text-center text-xs text-neutral-500">
-              {process.env.NODE_ENV === "development"
-                ? "Development demo mode is enabled. No SMS will be sent."
-                : "A one-time verification code will be sent by SMS."}
+              Development demo mode is enabled. No SMS will be sent.
+              {/* {process.env.NODE_ENV === "development"
+? "Development demo mode is enabled. No SMS will be sent."
+                : "A one-time verification code will be sent by SMS."} */}
             </p>
           </form>
         )}
